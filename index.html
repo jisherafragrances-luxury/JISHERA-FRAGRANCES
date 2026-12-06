@@ -3,25 +3,28 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JISHÉRA FRAGRANCES</title>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#090807;color:white;font-family:Arial,sans-serif}
-:root{--gold:#d6b36b}
-header{text-align:center;padding:24px;border-bottom:1px solid #80602d}
-.logo{font:36px Georgia;color:var(--gold);letter-spacing:5px}
-header p{font-size:10px;letter-spacing:5px;margin-top:7px}
-nav{display:flex;justify-content:center;gap:20px;padding:17px;flex-wrap:wrap}
+:root{--gold:#d6b36b;--bg:#090807}
+body{background:var(--bg);color:white;font-family:Arial,sans-serif}
+header{text-align:center;padding:20px;border-bottom:1px solid #80602d}
+.logo{width:160px;max-width:80%;height:auto;object-fit:contain}
+header p{font-size:10px;letter-spacing:5px;margin-top:8px;color:var(--gold)}
+nav{display:flex;justify-content:center;gap:18px;padding:17px;flex-wrap:wrap}
 nav a{color:white;text-decoration:none;font-size:12px}
+nav a:hover{color:var(--gold)}
 button{cursor:pointer;border:0}
-.btn{background:var(--gold);color:#111;padding:13px 20px;font-weight:bold}
-.hero{text-align:center;padding:75px 15px;background:linear-gradient(#0009,#000c),#302719}
+.btn,.gold{background:var(--gold);color:#111;font-weight:bold}
+.btn{padding:13px 20px}
+.hero{text-align:center;padding:75px 15px;background:linear-gradient(#0009,#000c),url("banner.png") center/cover no-repeat,#302719}
 .hero h1{font:42px Georgia;color:var(--gold);margin:20px}
-.hero p{color:#ddd;line-height:1.8}
+.hero p{color:#eee;line-height:1.8}
 section{padding:40px 15px}
 .heading{text-align:center;color:var(--gold);font:28px Georgia;margin-bottom:25px}
-.products{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:850px;margin:auto}
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:900px;margin:auto}
 .card{background:#17140f;border:1px solid #554020;padding:12px;text-align:center}
 .card img{width:100%;height:180px;object-fit:contain;background:#211d17}
 .card h3{font:23px Georgia;color:var(--gold);margin:12px}
@@ -30,10 +33,9 @@ section{padding:40px 15px}
 .card button{width:100%;padding:11px;margin-top:7px;font-weight:bold}
 .add{background:#29241b;color:var(--gold);border:1px solid var(--gold)}
 .buy{background:var(--gold);color:black}
-.panel{max-width:520px;margin:auto;background:#17140f;border:1px solid #594323;padding:20px;border-radius:8px}
+.panel{max-width:560px;margin:auto;background:#17140f;border:1px solid #594323;padding:20px;border-radius:8px}
 input,select,textarea{width:100%;padding:13px;margin:7px 0;background:#29251f;border:1px solid #695432;color:white;border-radius:4px}
 .panel button{width:100%;padding:13px;margin-top:9px}
-.gold{background:var(--gold);color:#111;font-weight:bold}
 .secondary{background:#30291e;color:white}
 .small{font-size:12px;color:#aaa;line-height:1.7}
 .line{border-bottom:1px solid #51412a;padding:12px 0}
@@ -43,11 +45,14 @@ footer{text-align:center;padding:30px;background:#17140f;color:#aaa;line-height:
 @media(min-width:650px){.products{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="logo">JISHÉRA</div>
+<img class="logo" src="brand-logo.png" alt="JISHÉRA FRAGRANCES">
 <p>LUXURY FRAGRANCES</p>
 </header>
+
 <nav>
 <a href="#home">HOME</a>
 <a href="#shop">SHOP</a>
@@ -60,7 +65,8 @@ footer{text-align:center;padding:30px;background:#17140f;color:#aaa;line-height:
 <p>THE ART OF LUXURY</p>
 <h1>Two Names,<br>One Signature.</h1>
 <p>Luxury in every drop. Identity in every scent.</p>
-<br><a href="#shop"><button class="btn">EXPLORE COLLECTION</button></a>
+<br>
+<a href="#shop"><button class="btn">EXPLORE COLLECTION</button></a>
 </div>
 
 <section id="shop">
@@ -71,18 +77,10 @@ footer{text-align:center;padding:30px;background:#17140f;color:#aaa;line-height:
 <section id="account">
 <h2 class="heading">MY ACCOUNT</h2>
 <div class="panel" id="loginBox">
-<h3 style="color:var(--gold)">Create Your Account</h3>
-<input id="name" placeholder="Full Name">
-<input id="mobile" placeholder="Mobile Number">
-<input id="email" type="email" placeholder="Email Address">
-<input id="password" type="password" placeholder="Create Password">
-<button class="gold" onclick="signup()">SIGN UP</button>
-<div class="line"></div>
-<h3 style="color:var(--gold)">Already Registered?</h3>
-<input id="loginEmail" type="email" placeholder="Email Address">
-<input id="loginPass" type="password" placeholder="Password">
-<button class="secondary" onclick="login()">LOGIN</button>
-<p class="small">Email verification can be added through a free authentication service. SMS OTP is not used.</p>
+<h3 style="color:var(--gold)">Demo Customer Profile</h3>
+<input id="name" placeholder="Test Customer Name">
+<button class="gold" onclick="createProfile()">CONTINUE</button>
+<p class="small">Demo only. Do not enter real personal information.</p>
 </div>
 <div class="panel hide" id="profile">
 <h3 style="color:var(--gold)">Welcome!</h3>
@@ -101,34 +99,34 @@ footer{text-align:center;padding:30px;background:#17140f;color:#aaa;line-height:
 </section>
 
 <section id="checkout" class="hide">
-<h2 class="heading">CHECKOUT</h2>
+<h2 class="heading">CHECKOUT DEMO</h2>
 <div class="panel">
-<h3 style="color:var(--gold)">Delivery Details</h3>
-<input id="addressName" placeholder="Full Name">
-<input id="addressMobile" placeholder="Mobile Number">
-<input id="pincode" placeholder="PIN Code" maxlength="6">
-<textarea id="address" placeholder="Complete Delivery Address"></textarea>
+<h3 style="color:var(--gold)">Test Delivery Details</h3>
+<input id="addressName" placeholder="Test Name">
+<input id="addressMobile" placeholder="Test Mobile Number">
+<input id="pincode" placeholder="Test PIN Code" maxlength="6">
+<textarea id="address" placeholder="Test Delivery Address"></textarea>
 <select id="payment">
-<option value="UPI">Online UPI Payment - Free Delivery</option>
-<option value="COD">Cash on Delivery - ₹70 Delivery</option>
+<option value="UPI">UPI - Demo only</option>
+<option value="COD">Cash on Delivery - Demo only (₹70)</option>
 </select>
 <div id="finalTotal" class="line"></div>
-<button class="gold" onclick="placeOrder()">PLACE ORDER</button>
-<p class="small">For prepaid orders, complete your payment and retain the UPI transaction ID. Orders are not automatically verified in this starter version.</p>
+<button class="gold" onclick="placeOrder()">PLACE TEST ORDER</button>
+<p class="small">This is a demonstration only. No real payment is collected, no order is sent to a seller, and no delivery is arranged.</p>
 </div>
 </section>
 
 <section id="orders">
 <h2 class="heading">MY ORDERS</h2>
-<div class="panel" id="orderList">Login to see your orders.</div>
+<div class="panel" id="orderList">Create a demo profile to see test orders.</div>
 </section>
 
 <section id="reviews">
 <h2 class="heading">CUSTOMER REVIEWS</h2>
 <div class="panel">
-<p>★★★★★</p>
-<p class="small">Share your experience with JISHÉRA.</p>
-<input id="reviewName" placeholder="Your Name">
+<p style="color:var(--gold)">★★★★★</p>
+<p class="small">Share a demo review.</p>
+<input id="reviewName" placeholder="Display Name">
 <select id="stars">
 <option value="5">★★★★★ - Excellent</option>
 <option value="4">★★★★ - Very Good</option>
@@ -136,7 +134,7 @@ footer{text-align:center;padding:30px;background:#17140f;color:#aaa;line-height:
 <option value="2">★★ - Average</option>
 <option value="1">★ - Poor</option>
 </select>
-<textarea id="reviewText" placeholder="Write your review"></textarea>
+<textarea id="reviewText" placeholder="Write a test review"></textarea>
 <button class="gold" onclick="addReview()">SUBMIT REVIEW</button>
 <div id="reviewList"></div>
 </div>
@@ -145,10 +143,9 @@ footer{text-align:center;padding:30px;background:#17140f;color:#aaa;line-height:
 <footer>
 <h3 style="color:var(--gold)">JISHÉRA FRAGRANCES</h3>
 <p>Two Names, One Signature.</p>
-<p>Instagram: <a href="https://instagram.com/jishera.fragrances">@jishera.fragrances</a></p>
-<p>UPI: 9467995632@fam</p>
-<p>Prepaid: Free Delivery | COD: ₹70</p>
+<p>Instagram: @jishera.fragrances</p>
 <p>© 2026 JISHÉRA FRAGRANCES</p>
+<p class="small">Demo website. Not accepting real orders or payments.</p>
 </footer>
 
 <script>
@@ -160,111 +157,191 @@ const products=[
 {name:"AMBER",size:"50 ML",price:1333,img:"amber.png"},
 {name:"AMBER COMBO",size:"COMBO",price:2111,img:"banner.png"}
 ];
+
 let cart=JSON.parse(localStorage.getItem("jcart")||"[]");
-let current=JSON.parse(localStorage.getItem("juser")||"null");
+let current=JSON.parse(sessionStorage.getItem("juser")||"null");
 
 function renderProducts(){
 document.getElementById("products").innerHTML=products.map((p,i)=>`
 <div class="card">
 <img src="${p.img}" alt="${p.name}">
-<h3>${p.name}</h3><p>${p.size}</p>
+<h3>${p.name}</h3>
+<p>${p.size}</p>
 <div class="price">₹${p.price.toLocaleString("en-IN")}</div>
 <button class="add" onclick="addCart(${i})">ADD TO CART</button>
 <button class="buy" onclick="buyNow(${i})">BUY NOW</button>
 </div>`).join("");
 }
-function saveCart(){localStorage.setItem("jcart",JSON.stringify(cart));renderCart()}
-function addCart(i){cart.push(products[i]);saveCart();alert("Added to cart!")}
-function buyNow(i){cart=[products[i]];saveCart();checkout()}
-function renderCart(){
-document.getElementById("cartItems").innerHTML=cart.length?cart.map((p,i)=>`
-<div class="line">${p.name} ${p.size} - ₹${p.price}
-<button onclick="removeItem(${i})" style="float:right;background:#51352a;color:white;padding:5px">REMOVE</button></div>`).join(""):"Your cart is empty.";
-document.getElementById("cartTotal").innerText="Total: ₹"+cart.reduce((s,p)=>s+p.price,0);
+
+function saveCart(){
+localStorage.setItem("jcart",JSON.stringify(cart));
+renderCart();
 }
-function removeItem(i){cart.splice(i,1);saveCart()}
+
+function addCart(i){
+cart.push(products[i]);
+saveCart();
+alert("Added to demo cart!");
+}
+
+function buyNow(i){
+cart=[products[i]];
+saveCart();
+checkout();
+}
+
+function renderCart(){
+document.getElementById("cartItems").innerHTML=cart.length?
+cart.map((p,i)=>`
+<div class="line">${p.name} ${p.size} - ₹${p.price}
+<button onclick="removeItem(${i})" style="float:right;background:#51352a;color:white;padding:5px">REMOVE</button>
+</div>`).join(""):"Your cart is empty.";
+
+document.getElementById("cartTotal").innerText=
+"Total: ₹"+cart.reduce((s,p)=>s+p.price,0);
+}
+
+function removeItem(i){
+cart.splice(i,1);
+saveCart();
+}
+
+function createProfile(){
+let n=document.getElementById("name").value.trim();
+if(!n){alert("Enter a demo name");return}
+current={name:n,id:"DEMO"+Date.now().toString().slice(-6)};
+sessionStorage.setItem("juser",JSON.stringify(current));
+showUser();
+alert("Demo profile created!");
+}
+
+function showUser(){
+if(!current)return;
+document.getElementById("loginBox").classList.add("hide");
+document.getElementById("profile").classList.remove("hide");
+document.getElementById("profileInfo").innerText=
+"Name: "+current.name+" | Demo ID: "+current.id;
+renderOrders();
+}
+
+function logout(){
+current=null;
+sessionStorage.removeItem("juser");
+location.reload();
+}
+
 function checkout(){
-if(!current){alert("Please create an account or login first.");location.hash="account";return}
-if(!cart.length){alert("Your cart is empty");return}
+if(!current){
+alert("Create a demo profile first.");
+location.hash="account";
+return;
+}
+if(!cart.length){
+alert("Your cart is empty");
+return;
+}
 document.getElementById("checkout").classList.remove("hide");
 document.getElementById("addressName").value=current.name;
-document.getElementById("addressMobile").value=current.mobile;
-updateTotal();location.hash="checkout";
+updateTotal();
+location.hash="checkout";
 }
+
 function updateTotal(){
 let sum=cart.reduce((s,p)=>s+p.price,0);
 let cod=document.getElementById("payment").value==="COD";
-document.getElementById("finalTotal").innerText="Products: ₹"+sum+" | Delivery: ₹"+(cod?70:0)+" | Total: ₹"+(sum+(cod?70:0));
+document.getElementById("finalTotal").innerText=
+"Products: ₹"+sum+" | Delivery: ₹"+(cod?70:0)+
+" | Total: ₹"+(sum+(cod?70:0));
 }
+
 document.getElementById("payment").addEventListener("change",updateTotal);
 
-function signup(){
-let n=name.value.trim(),m=mobile.value.trim(),e=email.value.trim().toLowerCase(),p=password.value;
-if(!n||!m||!e||p.length<6){alert("Enter all details. Password must be at least 6 characters.");return}
-if(!/^\d{10}$/.test(m)){alert("Enter a valid 10 digit mobile number");return}
-let users=JSON.parse(localStorage.getItem("jusers")||"[]");
-if(users.some(u=>u.email===e)){alert("Email already registered");return}
-let user={id:"JSH"+Date.now().toString().slice(-8),name:n,mobile:m,email:e,password:p};
-users.push(user);localStorage.setItem("jusers",JSON.stringify(users));
-setUser(user);alert("Account created! Your Customer ID: "+user.id);
-}
-function login(){
-let e=loginEmail.value.trim().toLowerCase(),p=loginPass.value;
-let users=JSON.parse(localStorage.getItem("jusers")||"[]");
-let u=users.find(x=>x.email===e&&x.password===p);
-if(!u){alert("Incorrect email or password");return}
-setUser(u);
-}
-function setUser(u){
-current=u;localStorage.setItem("juser",JSON.stringify(u));showUser();
-}
-function showUser(){
-if(!current)return;
-loginBox.classList.add("hide");profile.classList.remove("hide");
-profileInfo.innerHTML="Name: "+current.name+"<br>Customer ID: "+current.id+"<br>Email: "+current.email+"<br>Mobile: "+current.mobile;
-renderOrders();
-}
-function logout(){current=null;localStorage.removeItem("juser");location.reload()}
 function placeOrder(){
-if(!cart.length)return;
-let n=addressName.value.trim(),m=addressMobile.value.trim(),pin=pincode.value.trim(),a=address.value.trim();
-if(!n||!m||!pin||!a){alert("Please complete your delivery address");return}
-if(!/^\d{10}$/.test(m)||!/^\d{6}$/.test(pin)){alert("Check your mobile number and PIN code");return}
-let method=payment.value;
+if(!current||!cart.length)return;
+
+let n=document.getElementById("addressName").value.trim();
+let m=document.getElementById("addressMobile").value.trim();
+let pin=document.getElementById("pincode").value.trim();
+let a=document.getElementById("address").value.trim();
+
+if(!n||!m||!pin||!a){
+alert("Complete the test form");
+return;
+}
+if(!/^\d{10}$/.test(m)||!/^\d{6}$/.test(pin)){
+alert("Enter a 10 digit test mobile number and 6 digit test PIN");
+return;
+}
+
+let method=document.getElementById("payment").value;
 let subtotal=cart.reduce((s,p)=>s+p.price,0);
 let total=subtotal+(method==="COD"?70:0);
-let order={id:"ORD"+Date.now(),customer:current.id,items:[...cart],subtotal,delivery:method==="COD"?70:0,total,method,address:n+", "+m+", "+a+", "+pin,status:method==="COD"?"COD - Pending":"Awaiting payment"};
+
+let order={
+id:"TEST"+Date.now(),
+customer:current.id,
+items:[...cart],
+total:total,
+method:method,
+status:"DEMO ONLY - NOT A REAL ORDER"
+};
+
 let orders=JSON.parse(localStorage.getItem("jorders")||"[]");
-orders.push(order);localStorage.setItem("jorders",JSON.stringify(orders));
-if(method==="UPI"){
-let url="upi://pay?pa=9467995632@fam&pn=JISHERA%20FRAGRANCES&am="+total+"&cu=INR&tn="+order.id;
-alert("Opening UPI app. Complete payment and save your transaction ID. Your order is awaiting payment confirmation.");
-location.href=url;
-}else{
-alert("Order placed! Order ID: "+order.id);
+orders.push(order);
+localStorage.setItem("jorders",JSON.stringify(orders));
+
+cart=[];
+saveCart();
+renderOrders();
+alert("Test order saved in this browser only. No real order was placed.");
+location.hash="orders";
 }
-cart=[];saveCart();renderOrders();location.hash="orders";
-}
+
 function renderOrders(){
 if(!current)return;
-let orders=JSON.parse(localStorage.getItem("jorders")||"[]").filter(o=>o.customer===current.id);
-orderList.innerHTML=orders.length?orders.map(o=>`<div class="line"><b>${o.id}</b><br>${o.items.map(p=>p.name+" "+p.size).join(", ")}<br>Total: ₹${o.total}<br>${o.method} | ${o.status}</div>`).join(""):"No orders yet.";
+let orders=JSON.parse(localStorage.getItem("jorders")||"[]")
+.filter(o=>o.customer===current.id);
+
+document.getElementById("orderList").innerHTML=orders.length?
+orders.map(o=>`
+<div class="line"><b>${o.id}</b><br>
+${o.items.map(p=>p.name+" "+p.size).join(", ")}
+<br>Total: ₹${o.total}
+<br>${o.status}</div>`).join(""):"No test orders yet.";
 }
+
 function addReview(){
-if(!current){alert("Please login first");location.hash="account";return}
-let t=reviewText.value.trim();
-if(!t){alert("Write your review");return}
+let t=document.getElementById("reviewText").value.trim();
+let n=document.getElementById("reviewName").value.trim();
+if(!n||!t){alert("Enter a display name and review");return}
+
 let rs=JSON.parse(localStorage.getItem("jreviews")||"[]");
-rs.push({name:current.name,stars:stars.value,text:t});
+rs.push({
+name:n,
+stars:document.getElementById("stars").value,
+text:t
+});
 localStorage.setItem("jreviews",JSON.stringify(rs));
-reviewText.value="";renderReviews();alert("Review saved");
+document.getElementById("reviewText").value="";
+renderReviews();
+alert("Demo review saved");
 }
+
 function renderReviews(){
 let rs=JSON.parse(localStorage.getItem("jreviews")||"[]");
-reviewList.innerHTML=rs.map(r=>`<div class="line"><b>${r.name}</b><br><span style="color:var(--gold)">${"★".repeat(+r.stars)}</span><p>${r.text}</p></div>`).join("");
+document.getElementById("reviewList").innerHTML=
+rs.map(r=>`
+<div class="line"><b>${r.name}</b><br>
+<span style="color:var(--gold)">${"★".repeat(+r.stars)}</span>
+<p>${r.text}</p></div>`).join("");
 }
-renderProducts();renderCart();renderReviews();
+
+renderProducts();
+renderCart();
+renderReviews();
 if(current)showUser();
 </script>
+
 </body>
 </html>
+
