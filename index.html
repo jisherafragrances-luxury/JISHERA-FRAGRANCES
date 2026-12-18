@@ -572,8 +572,13 @@ function renderProfile() {
   const profileBox = document.getElementById("profile");
   const profileInfo = document.getElementById("profileInfo");
 
-  if (loginBox) loginBox.style.display = profile ? "none" : "block";
-  if (profileBox) profileBox.style.display = profile ? "block" : "none";
+  if (loginBox) {
+    loginBox.classList.toggle("hide", Boolean(profile));
+  }
+
+  if (profileBox) {
+    profileBox.classList.toggle("hide", !profile);
+  }
 
   if (profileInfo) {
     profileInfo.textContent = profile
