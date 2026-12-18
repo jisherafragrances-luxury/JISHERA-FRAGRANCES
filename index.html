@@ -338,7 +338,7 @@ function renderProducts() {
   }
 
   container.innerHTML = products.map(product => `
-    <div class="product-card">
+    <div class="card">
       <img
         src="${escapeHTML(product.img)}"
         alt="${escapeHTML(product.name)}"
