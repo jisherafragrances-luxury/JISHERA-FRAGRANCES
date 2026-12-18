@@ -235,210 +235,442 @@ const jisheraSupabase = window.supabase.createClient(
 );
 </script>
 <script>
+
 "use strict";
 
-const products=[
- {id:1,name:"AQUA",size:"30 ML",price:1222,img:"aqua-30ml.png"},
- {id:2,name:"AQUA",size:"50 ML",price:1444,img:"aqua-50ml.png"},
- {id:3,name:"AQUA COMBO",size:"COMBO",price:2333,img:"aqua-combo.png"},
- {id:4,name:"AMBER",size:"30 ML",price:1111,img:"amber-30ml.png"},
- {id:5,name:"AMBER",size:"50 ML",price:1333,img:"amber-50ml.png"},
- {id:6,name:"AMBER COMBO",size:"COMBO",price:2111,img:"amber-combo.png"}
-];
+/* =====================================
+   JISHÉRA FRAGRANCES
+   SUPABASE PRODUCTS + DEMO STORE
+===================================== */
 
-let cart=load("jishera_cart",[]);
-let orders=load("jishera_orders",[]);
-let reviews=load("jishera_reviews",[]);
-let profile=null;
+let products = [];
+let cart = JSON.parse(localStorage.getItem("jishera_cart") || "[]");
+let orders = JSON.parse(localStorage.getItem("jishera_orders") || "[]");
+let reviews = JSON.parse(localStorage.getItem("jishera_reviews") || "[]");
+let profile = JSON.parse(sessionStorage.getItem("jishera_profile") || "null");
 
-try{profile=JSON.parse(sessionStorage.getItem("jishera_profile")||"null")}catch(e){}
+/* ---------- BASIC HELPERS ---------- */
 
-function load(key,fallback){
- try{
-  const v=localStorage.getItem(key);
-  return v?JSON.parse(v):fallback;
- }catch(e){return fallback}
-}
-function save(key,value){
- try{localStorage.setItem(key,JSON.stringify(value))}
- catch(e){alert("Browser storage unavailable.")}
-}
-function money(n){return "₹"+Number(n).toLocaleString("en-IN")}
-
-function renderProducts(){
- const el=document.getElementById("products");
- if(!el)return;
- el.innerHTML=products.map(p=>`
-  <article class="card">
-   <img src="${p.img}" alt="${p.name} ${p.size}" loading="lazy"
-    onerror="this.alt='Image unavailable';this.style.opacity='.3'">
-   <h3>${p.name}</h3><p>${p.size}</p>
-   <div class="price">${money(p.price)}</div>
-   <button class="add" onclick="addToCart(${p.id})">ADD TO CART</button>
-   <button class="buy" onclick="buyNow(${p.id})">BUY NOW</button>
-  </article>`).join("");
+function money(value) {
+  return "₹" + Number(value || 0).toLocaleString("en-IN");
 }
 
-function addToCart(id){
- const p=products.find(x=>x.id===id);
- if(!p)return;
- const old=cart.find(x=>x.id===id);
- if(old)old.qty++;
- else cart.push({...p,qty:1});
- save("jishera_cart",cart);
- renderCart();
- alert(p.name+" added to cart.");
-}
-function buyNow(id){
- addToCart(id);
- document.getElementById("cart").scrollIntoView({behavior:"smooth"});
-}
-function removeFromCart(id){
- cart=cart.filter(x=>x.id!==id);
- save("jishera_cart",cart);
- renderCart();
-}
-function changeQuantity(id,change){
- const p=cart.find(x=>x.id===id);
- if(!p)return;
- p.qty+=change;
- if(p.qty<=0){removeFromCart(id);return}
- save("jishera_cart",cart);
- renderCart();
-}
-function total(){return cart.reduce((s,x)=>s+x.price*x.qty,0)}
-
-function renderCart(){
- const el=document.getElementById("cartItems");
- const sum=document.getElementById("cartTotal");
- if(!el||!sum)return;
- if(!cart.length){
-  el.textContent="Your cart is empty.";
-  sum.textContent="Total: ₹0";
-  return;
- }
- el.innerHTML=cart.map(x=>`
-  <div class="line">
-   <strong>${x.name}</strong> — ${x.size}<br>
-   ${money(x.price)} × ${x.qty}<br>
-   <button class="secondary" onclick="changeQuantity(${x.id},-1)">−</button>
-   <button class="secondary" onclick="changeQuantity(${x.id},1)">+</button>
-   <button class="secondary" onclick="removeFromCart(${x.id})">REMOVE</button>
-  </div>`).join("");
- sum.textContent="Total: "+money(total());
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
 }
 
-function checkout(){
- if(!cart.length){alert("Your cart is empty.");return}
- document.getElementById("checkout").classList.remove("hide");
- document.getElementById("finalTotal").textContent="Demo product total: "+money(total());
- document.getElementById("checkout").scrollIntoView({behavior:"smooth"});
+function saveCart() {
+  localStorage.setItem("jishera_cart", JSON.stringify(cart));
 }
 
-function placeOrder(){
- if(!cart.length){alert("Your cart is empty.");return}
- const name=document.getElementById("addressName").value.trim();
- const mobile=document.getElementById("addressMobile").value.trim();
- const pin=document.getElementById("pincode").value.trim();
- const address=document.getElementById("address").value.trim();
- const payment=document.getElementById("payment").value;
- if(!name||!mobile||!pin||!address){alert("Complete all demo fields.");return}
- if(!/^[0-9]{10}$/.test(mobile)){alert("Enter a 10-digit demo mobile number.");return}
- if(!/^[0-9]{6}$/.test(pin)){alert("Enter a 6-digit demo PIN code.");return}
- const order={
-  id:"JSH-"+Date.now(),
-  items:cart.map(x=>({name:x.name,size:x.size,qty:x.qty,price:x.price})),
-  total:total(),payment,date:new Date().toLocaleString("en-IN"),
-  status:"DEMO ONLY"
- };
- orders.unshift(order);
- save("jishera_orders",orders);
- cart=[];
- save("jishera_cart",cart);
- renderCart();
- renderOrders();
- document.getElementById("checkout").classList.add("hide");
- alert("Demo order created. No real order or payment was processed.");
- document.getElementById("orders").scrollIntoView({behavior:"smooth"});
+function saveOrders() {
+  localStorage.setItem("jishera_orders", JSON.stringify(orders));
 }
 
-function createProfile(){
- const name=document.getElementById("name").value.trim();
- if(!name){alert("Enter a demo display name.");return}
- profile={name};
- try{sessionStorage.setItem("jishera_profile",JSON.stringify(profile))}catch(e){}
- renderProfile();
-}
-function renderProfile(){
- const login=document.getElementById("loginBox");
- const box=document.getElementById("profile");
- const info=document.getElementById("profileInfo");
- if(!login||!box||!info)return;
- if(profile&&profile.name){
-  login.classList.add("hide");
-  box.classList.remove("hide");
-  info.textContent="Welcome, "+profile.name+"!";
- }else{
-  login.classList.remove("hide");
-  box.classList.add("hide");
- }
-}
-function logout(){
- profile=null;
- try{sessionStorage.removeItem("jishera_profile")}catch(e){}
- renderProfile();
+function saveReviews() {
+  localStorage.setItem("jishera_reviews", JSON.stringify(reviews));
 }
 
-function renderOrders(){
- const el=document.getElementById("orderList");
- if(!el)return;
- if(!orders.length){el.textContent="No demo orders yet.";return}
- el.innerHTML=orders.map(o=>`
-  <div class="line">
-   <strong style="color:var(--gold)">${o.id}</strong>
-   <p class="small">${o.date}</p>
-   <p>Total: ${money(o.total)}</p>
-   <p class="small">Payment selection: ${o.payment} | ${o.status}</p>
-   <p class="small">${o.items.map(x=>x.name+" "+x.size+" × "+x.qty).join(", ")}</p>
-  </div>`).join("");
+/* ---------- LOAD PRODUCTS FROM SUPABASE ---------- */
+
+async function loadProducts() {
+  const container = document.getElementById("products");
+
+  if (container) {
+    container.innerHTML = "<p>Loading JISHÉRA collection...</p>";
+  }
+
+  try {
+    const { data, error } = await jisheraSupabase
+      .from("products")
+      .select("id,name,sku,description,price,image_url,is_active")
+      .eq("is_active", true)
+      .order("sku");
+
+    if (error) throw error;
+
+    products = (data || []).map(item => {
+      const match = item.sku.match(/(30|50)/);
+
+      return {
+        id: item.id,
+        name: item.name,
+        sku: item.sku,
+        description: item.description || "",
+        price: Number(item.price),
+        img: item.image_url || "",
+        size: item.sku.includes("COMBO")
+          ? "COMBO"
+          : match
+            ? match[0] + " ML"
+            : ""
+      };
+    });
+
+    renderProducts();
+    renderCart();
+
+  } catch (error) {
+    console.error("Product loading error:", error);
+
+    if (container) {
+      container.innerHTML =
+        "<p>Products could not be loaded. Please try again later.</p>";
+    }
+  }
 }
 
-function submitReview(){
- const name=document.getElementById("reviewName").value.trim();
- const rating=document.getElementById("reviewRating").value;
- const message=document.getElementById("reviewMessage").value.trim();
- if(!name||!message){alert("Complete the review fields.");return}
- reviews.unshift({name,rating,message,date:new Date().toLocaleDateString("en-IN")});
- save("jishera_reviews",reviews);
- document.getElementById("reviewName").value="";
- document.getElementById("reviewMessage").value="";
- renderReviews();
- alert("Demo review saved in this browser.");
-}
-function renderReviews(){
- const el=document.getElementById("reviewList");
- if(!el)return;
- if(!reviews.length){el.textContent="No demo reviews yet.";return}
- el.innerHTML=reviews.map(r=>`
-  <div class="line">
-   <strong style="color:var(--gold)">${r.name}</strong>
-   <p>${"★".repeat(Number(r.rating))}</p>
-   <p class="small">${r.message}</p>
-   <p class="small">${r.date}</p>
-  </div>`).join("");
+/* ---------- PRODUCT DISPLAY ---------- */
+
+function renderProducts() {
+  const container = document.getElementById("products");
+  if (!container) return;
+
+  if (!products.length) {
+    container.innerHTML = "<p>No products available right now.</p>";
+    return;
+  }
+
+  container.innerHTML = products.map(product => `
+    <div class="product-card">
+      <img
+        src="${escapeHTML(product.img)}"
+        alt="${escapeHTML(product.name)}"
+        loading="lazy"
+      >
+
+      <h3>${escapeHTML(product.name)}</h3>
+      <p>${escapeHTML(product.size)}</p>
+      <p>${escapeHTML(product.description)}</p>
+
+      <h3>${money(product.price)}</h3>
+
+      <button onclick="addToCart('${product.id}')">
+        ADD TO CART
+      </button>
+
+      <button onclick="buyNow('${product.id}')">
+        BUY NOW
+      </button>
+    </div>
+  `).join("");
 }
 
-function initialize(){
- renderProducts();
- renderCart();
- renderProfile();
- renderOrders();
- renderReviews();
- document.getElementById("year").textContent=new Date().getFullYear();
+/* ---------- CART ---------- */
+
+function addToCart(productId) {
+  const product = products.find(item => item.id === productId);
+  if (!product) return;
+
+  const existing = cart.find(item => item.id === productId);
+
+  if (existing) {
+    existing.quantity += 1;
+  } else {
+    cart.push({
+      id: product.id,
+      name: product.name,
+      size: product.size,
+      price: product.price,
+      img: product.img,
+      quantity: 1
+    });
+  }
+
+  saveCart();
+  renderCart();
+  alert("Product added to cart.");
 }
-if(document.readyState==="loading"){
- document.addEventListener("DOMContentLoaded",initialize);
-}else{initialize()}
+
+function buyNow(productId) {
+  const product = products.find(item => item.id === productId);
+  if (!product) return;
+
+  cart = [{
+    id: product.id,
+    name: product.name,
+    size: product.size,
+    price: product.price,
+    img: product.img,
+    quantity: 1
+  }];
+
+  saveCart();
+  renderCart();
+
+  const checkoutSection = document.getElementById("checkout");
+  if (checkoutSection) {
+    checkoutSection.scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+function changeQuantity(productId, change) {
+  const item = cart.find(product => product.id === productId);
+  if (!item) return;
+
+  item.quantity += change;
+
+  if (item.quantity <= 0) {
+    cart = cart.filter(product => product.id !== productId);
+  }
+
+  saveCart();
+  renderCart();
+}
+
+function removeFromCart(productId) {
+  cart = cart.filter(item => item.id !== productId);
+  saveCart();
+  renderCart();
+}
+
+function renderCart() {
+  const container = document.getElementById("cartItems");
+  const totalElement = document.getElementById("cartTotal");
+
+  // Remove products left over from an older demo catalog.
+  const validIds = new Set(products.map(product => product.id));
+  cart = cart.filter(item => validIds.has(item.id));
+  saveCart();
+
+  if (container) {
+    if (!cart.length) {
+      container.innerHTML = "<p>Your cart is empty.</p>";
+    } else {
+      container.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <h4>${escapeHTML(item.name)} - ${escapeHTML(item.size)}</h4>
+          <p>${money(item.price)} × ${item.quantity}</p>
+
+          <button onclick="changeQuantity('${item.id}', -1)">−</button>
+          <span>${item.quantity}</span>
+          <button onclick="changeQuantity('${item.id}', 1)">+</button>
+
+          <button onclick="removeFromCart('${item.id}')">
+            REMOVE
+          </button>
+        </div>
+      `).join("");
+    }
+  }
+
+  if (totalElement) {
+    totalElement.textContent = money(getCartTotal());
+  }
+
+  const finalTotal = document.getElementById("finalTotal");
+  if (finalTotal) {
+    finalTotal.textContent = money(getCartTotal());
+  }
+}
+
+function getCartTotal() {
+  return cart.reduce(
+    (total, item) => total + item.price * item.quantity,
+    0
+  );
+}
+
+/* ---------- DEMO CHECKOUT ---------- */
+
+function checkout() {
+  if (!cart.length) {
+    alert("Your cart is empty.");
+    return;
+  }
+
+  const section = document.getElementById("checkout");
+  if (section) {
+    section.scrollIntoView({ behavior: "smooth" });
+  }
+
+  const finalTotal = document.getElementById("finalTotal");
+  if (finalTotal) {
+    finalTotal.textContent = money(getCartTotal());
+  }
+}
+
+function placeOrder() {
+  if (!cart.length) {
+    alert("Your cart is empty.");
+    return;
+  }
+
+  const name = document.getElementById("addressName")?.value.trim();
+  const mobile = document.getElementById("addressMobile")?.value.trim();
+  const pincode = document.getElementById("pincode")?.value.trim();
+  const address = document.getElementById("address")?.value.trim();
+  const payment = document.getElementById("payment")?.value;
+
+  if (!name || !mobile || !pincode || !address || !payment) {
+    alert("Please complete all demo checkout fields.");
+    return;
+  }
+
+  const order = {
+    orderNumber: "JSH-" + Date.now(),
+    customerName: name,
+    mobile: mobile,
+    pincode: pincode,
+    address: address,
+    payment: payment,
+    items: cart.map(item => ({ ...item })),
+    total: getCartTotal(),
+    date: new Date().toLocaleString(),
+    status: "DEMO ORDER"
+  };
+
+  orders.unshift(order);
+  saveOrders();
+
+  cart = [];
+  saveCart();
+  renderCart();
+  renderOrders();
+
+  alert(
+    "Demo order created: " + order.orderNumber +
+    "\nThis is not a real customer order."
+  );
+}
+
+/* ---------- DEMO ACCOUNT ---------- */
+
+function login() {
+  const nameInput = document.getElementById("name");
+  const name = nameInput?.value.trim();
+
+  if (!name) {
+    alert("Please enter your demo name.");
+    return;
+  }
+
+  profile = { name };
+  sessionStorage.setItem("jishera_profile", JSON.stringify(profile));
+
+  renderProfile();
+  alert("Demo account activated.");
+}
+
+function logout() {
+  profile = null;
+  sessionStorage.removeItem("jishera_profile");
+  renderProfile();
+}
+
+function renderProfile() {
+  const loginBox = document.getElementById("loginBox");
+  const profileBox = document.getElementById("profile");
+  const profileInfo = document.getElementById("profileInfo");
+
+  if (loginBox) loginBox.style.display = profile ? "none" : "block";
+  if (profileBox) profileBox.style.display = profile ? "block" : "none";
+
+  if (profileInfo) {
+    profileInfo.textContent = profile
+      ? "Welcome, " + profile.name
+      : "";
+  }
+}
+
+/* ---------- DEMO ORDER HISTORY ---------- */
+
+function renderOrders() {
+  const container = document.getElementById("orderList");
+  if (!container) return;
+
+  if (!orders.length) {
+    container.innerHTML = "<p>No demo orders yet.</p>";
+    return;
+  }
+
+  container.innerHTML = orders.map(order => `
+    <div class="order-card">
+      <h3>${escapeHTML(order.orderNumber)}</h3>
+      <p>Date: ${escapeHTML(order.date)}</p>
+      <p>Total: ${money(order.total)}</p>
+      <p>Status: ${escapeHTML(order.status)}</p>
+      <p>Payment: ${escapeHTML(order.payment)}</p>
+    </div>
+  `).join("");
+}
+
+/* ---------- DEMO REVIEWS ---------- */
+
+function submitReview() {
+  const name = document.getElementById("reviewName")?.value.trim();
+  const rating = document.getElementById("reviewRating")?.value;
+  const message = document.getElementById("reviewMessage")?.value.trim();
+
+  if (!name || !rating || !message) {
+    alert("Please complete all review fields.");
+    return;
+  }
+
+  reviews.unshift({
+    name,
+    rating,
+    message,
+    date: new Date().toLocaleDateString()
+  });
+
+  saveReviews();
+  renderReviews();
+
+  const messageInput = document.getElementById("reviewMessage");
+  if (messageInput) messageInput.value = "";
+
+  alert("Demo review added.");
+}
+
+function renderReviews() {
+  const container = document.getElementById("reviewList");
+  if (!container) return;
+
+  if (!reviews.length) {
+    container.innerHTML = "<p>No reviews yet.</p>";
+    return;
+  }
+
+  container.innerHTML = reviews.map(review => `
+    <div class="review-card">
+      <h4>${escapeHTML(review.name)}</h4>
+      <p>${"★".repeat(Math.min(5, Math.max(0, Number(review.rating))))}</p>
+      <p>${escapeHTML(review.message)}</p>
+      <small>${escapeHTML(review.date)}</small>
+    </div>
+  `).join("");
+}
+
+/* ---------- FOOTER YEAR ---------- */
+
+function setYear() {
+  const year = document.getElementById("year");
+  if (year) {
+    year.textContent = new Date().getFullYear();
+  }
+}
+
+/* ---------- START WEBSITE ---------- */
+
+async function initialize() {
+  renderProfile();
+  renderOrders();
+  renderReviews();
+  setYear();
+  await loadProducts();
+}
+
+initialize();
+
+
+ 
 </script>
 </body>
 </html>
