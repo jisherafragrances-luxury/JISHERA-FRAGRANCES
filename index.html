@@ -486,11 +486,14 @@ function checkout() {
   }
 
   const section = document.getElementById("checkout");
+
   if (section) {
+    section.classList.remove("hide");
     section.scrollIntoView({ behavior: "smooth" });
   }
 
   const finalTotal = document.getElementById("finalTotal");
+
   if (finalTotal) {
     finalTotal.textContent = money(getCartTotal());
   }
