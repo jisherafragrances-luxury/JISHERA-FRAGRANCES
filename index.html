@@ -294,7 +294,7 @@ async function loadProducts() {
       .order("sku");
 
     if (error) throw error;
-   alert("Supabase connected! Products loaded: " + (data?.length || 0));
+  
 
     products = (data || []).map(item => {
       const match = item.sku.match(/(30|50)/);
