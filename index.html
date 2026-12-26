@@ -578,49 +578,97 @@ function placeOrder() {
   );
 }
 
-/* ---------- DEMO ACCOUNT ---------- */
+ 
+/* ---------- SUPABASE CUSTOMER AUTH ---------- */
 
-function createProfile() {
-  const nameInput = document.getElementById("name");
-  const name = nameInput?.value.trim();
+async function signUpUser() {
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPassword").value;
+  const message = document.getElementById("authMessage");
 
-  if (!name) {
-    alert("Please enter your demo name.");
+  message.textContent = "";
+
+  if (!email || password.length < 8) {
+    message.textContent = "Enter a valid email and password of at least 8 characters.";
     return;
   }
 
-  profile = { name };
-  sessionStorage.setItem("jishera_profile", JSON.stringify(profile));
+  try {
+    const { data, error } = await jisheraSupabase.auth.signUp({
+      email,
+      password,
+      options: {
+        emailRedirectTo:
+          "https://jisherafragrances-luxury.github.io/JISHERA-FRAGRANCES/"
+      }
+    });
 
-  renderProfile();
-  alert("Demo account activated.");
-}
+    if (error) throw error;
 
-function logout() {
-  profile = null;
-  sessionStorage.removeItem("jishera_profile");
-  renderProfile();
-}
+    message.textContent = data.session
+      ? "Account created successfully!"
+      : "Account created. Please verify your email before login.";
 
-function renderProfile() {
-  const loginBox = document.getElementById("loginBox");
-  const profileBox = document.getElementById("profile");
-  const profileInfo = document.getElementById("profileInfo");
-
-  if (loginBox) {
-    loginBox.classList.toggle("hide", Boolean(profile));
-  }
-
-  if (profileBox) {
-    profileBox.classList.toggle("hide", !profile);
-  }
-
-  if (profileInfo) {
-    profileInfo.textContent = profile
-      ? "Welcome, " + profile.name
-      : "";
+  } catch (error) {
+    message.textContent = error.message;
   }
 }
+
+async function loginUser() {
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPassword").value;
+  const message = document.getElementById("authMessage");
+
+  message.textContent = "";
+
+  try {
+    const { error } = await jisheraSupabase.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) throw error;
+
+    await initializeAuth();
+
+  } catch (error) {
+    message.textContent = error.message;
+  }
+}
+
+async function logoutUser() {
+  const { error } = await jisheraSupabase.auth.signOut();
+
+  if (error) {
+    document.getElementById("authMessage").textContent = error.message;
+    return;
+  }
+
+  await initializeAuth();
+}
+
+async function initializeAuth() {
+  const { data, error } = await jisheraSupabase.auth.getSession();
+
+  if (error) {
+    document.getElementById("authMessage").textContent = error.message;
+    return;
+  }
+
+  const user = data.session?.user || null;
+
+  const authBox = document.getElementById("authBox");
+  const profileBox = document.getElementById("userProfile");
+  const userInfo = document.getElementById("userInfo");
+
+  authBox.classList.toggle("hide", Boolean(user));
+  profileBox.classList.toggle("hide", !user);
+
+  if (userInfo) {
+    userInfo.textContent = user ? "Logged in: " + user.email : "";
+  }
+}
+
 
 /* ---------- DEMO ORDER HISTORY ---------- */
 
