@@ -785,6 +785,45 @@ function setYear() {
 
 /* ---------- START WEBSITE ---------- */
 
+ /* ---------- SAVE PROFILE NAME ---------- */
+
+async function saveProfileName() {
+  const message = document.getElementById("profileMessage");
+  const fullName = document.getElementById("profileName").value.trim();
+
+  message.textContent = "";
+
+  if (!fullName) {
+    message.textContent = "Please enter your display name.";
+    return;
+  }
+
+  if (fullName.length > 40) {
+    message.textContent = "Name must be 40 characters or less.";
+    return;
+  }
+
+  const { data: sessionData } = await jisheraSupabase.auth.getSession();
+  const user = sessionData.session?.user;
+
+  if (!user) {
+    message.textContent = "Please login first.";
+    return;
+  }
+
+  const { error } = await jisheraSupabase
+    .from("profiles")
+    .update({ full_name: fullName })
+    .eq("id", user.id);
+
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
+
+  message.textContent = "Profile name saved successfully!";
+}
+
  
 async function initialize() {
   renderOrders();
