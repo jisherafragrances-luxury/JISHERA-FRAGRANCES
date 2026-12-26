@@ -750,15 +750,17 @@ function setYear() {
 
 /* ---------- START WEBSITE ---------- */
 
+ 
 async function initialize() {
-  renderProfile();
   renderOrders();
   renderReviews();
   setYear();
   await loadProducts();
+  await initializeAuth();
 }
 
 initialize();
+ 
 
 
  
