@@ -179,12 +179,30 @@ footer strong{color:var(--gold)}
   </div>
 
   <div class="panel hide" id="userProfile">
-    <h3 style="color:var(--gold)">Welcome to JISHÉRA!</h3>
-    <p id="userInfo" class="small"></p>
+  <h3 style="color:var(--gold)">Welcome to JISHÉRA!</h3>
 
-    <button class="secondary" onclick="logoutUser()">
-      LOGOUT
-    </button>
+  <p id="userInfo" class="small"></p>
+
+  <input
+    type="text"
+    id="profileName"
+    placeholder="Your display name"
+    maxlength="40"
+  >
+
+  <button
+    class="gold"
+    style="width:100%;margin-top:10px"
+    onclick="saveProfileName()"
+  >
+    SAVE PROFILE
+  </button>
+
+  <p id="profileMessage" class="small"></p>
+
+  <button class="secondary" onclick="logoutUser()">
+    LOGOUT
+  </button>
   </div>
 </section>
 
