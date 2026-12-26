@@ -684,6 +684,24 @@ async function initializeAuth() {
   if (userInfo) {
     userInfo.textContent = user ? "Logged in: " + user.email : "";
   }
+
+  if (user) {
+    const { data: profile, error: profileError } =
+      await jisheraSupabase
+        .from("profiles")
+        .select("full_name")
+        .eq("id", user.id)
+        .maybeSingle();
+
+    if (profileError) {
+      document.getElementById("profileMessage").textContent =
+        profileError.message;
+      return;
+    }
+
+    document.getElementById("profileName").value =
+      profile?.full_name || "";
+  }
 }
 
 
