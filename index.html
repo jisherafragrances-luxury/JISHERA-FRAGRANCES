@@ -141,19 +141,53 @@ footer strong{color:var(--gold)}
  </div>
 </section>
 
+
 <section id="account">
- <h2 class="heading">MY ACCOUNT</h2>
- <div class="panel" id="loginBox">
-  <p class="small">Create a temporary demo profile for this browser session.</p>
-  <input id="name" placeholder="Demo display name" maxlength="40">
-  <button class="gold" style="width:100%" onclick="createProfile()">CONTINUE</button>
- </div>
- <div class="panel hide" id="profile">
-  <h3 style="color:var(--gold)">Welcome!</h3>
-  <p id="profileInfo" class="small"></p>
-  <button class="secondary" onclick="logout()">LOGOUT</button>
- </div>
+  <h2 class="heading">MY ACCOUNT</h2>
+
+  <div class="panel" id="authBox">
+    <p class="small">Create your JISHÉRA customer account or login.</p>
+
+    <input
+      id="authEmail"
+      type="email"
+      placeholder="Email address"
+      autocomplete="email"
+      required
+    >
+
+    <input
+      id="authPassword"
+      type="password"
+      placeholder="Password (minimum 8 characters)"
+      autocomplete="new-password"
+      minlength="8"
+      required
+    >
+
+    <button class="gold" style="width:100%"
+      onclick="signUpUser()">
+      CREATE ACCOUNT
+    </button>
+
+    <button class="secondary" style="width:100%;margin-top:10px"
+      onclick="loginUser()">
+      LOGIN
+    </button>
+
+    <p id="authMessage" class="small"></p>
+  </div>
+
+  <div class="panel hide" id="userProfile">
+    <h3 style="color:var(--gold)">Welcome to JISHÉRA!</h3>
+    <p id="userInfo" class="small"></p>
+
+    <button class="secondary" onclick="logoutUser()">
+      LOGOUT
+    </button>
+  </div>
 </section>
+
 
 <section id="orders">
  <h2 class="heading">ORDER HISTORY</h2>
